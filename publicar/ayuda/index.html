@@ -93,18 +93,21 @@ td:first-child{font-weight:700;white-space:nowrap}
 <aside>
   <span class="logo"><img src="img/logo.png" alt="Synagro"></span>
   <h2>Comparativo de Cultivos</h2>
-  <p class="s">Instructivo de uso · noviembre 2026</p>
+  <p class="s">Instructivo de uso · actualizado diciembre 2026</p>
   <div class="btns noprint">
     <a class="btn g" href="../" target="_blank" rel="noopener">Abrir el dashboard →</a>
     <a class="btn w" href="instructivo.pdf" download>Descargar en PDF</a>
     <button class="btn w menu-m" type="button" onclick="document.querySelector('aside nav').classList.toggle('open')">Ver índice</button>
   </div>
   <nav style="margin-top:18px">
+    <a href="#novedades">Novedades de diciembre</a>
     <a href="#que-es">1. Qué es y de dónde salen los datos</a>
     <a href="#pantalla">2. Un vistazo a la pantalla</a>
     <a href="#filtros">3. Filtros</a>
     <a class="sub" href="#cotizacion">Cotización y arriendo</a>
     <a class="sub" href="#anonimo">Modo anónimo</a>
+    <a class="sub" href="#filtros-fijos">Filtros fijos al bajar</a>
+    <a class="sub" href="#poroto">Poroto y variedades</a>
     <a href="#indicadores">4. Indicadores</a>
     <a href="#margenes">5. Márgenes</a>
     <a href="#analisis">6. Análisis</a>
@@ -124,8 +127,9 @@ td:first-child{font-weight:700;white-space:nowrap}
     <a class="sub" href="#preferencias">Mis preferencias</a>
     <a class="sub" href="#mi-link">Tu link</a>
     <a class="sub" href="#mis-clientes">Mis clientes y nombres</a>
-    <a class="sub" href="#admin">Arriendos y cosecha</a>
+    <a class="sub" href="#admin">Cosecha, arriendo y corte</a>
     <a class="sub" href="#cosecha">Cargar la cosecha</a>
+    <a class="sub" href="#corte">Corte e hilerado</a>
     <a href="#celular">15. En el celular</a>
     <a href="#glosario">16. Glosario y cálculos</a>
     <a href="#recetas">17. Recetas rápidas</a>
@@ -138,6 +142,19 @@ td:first-child{font-weight:700;white-space:nowrap}
   <h1>Cómo leer y usar el Comparativo de Cultivos</h1>
   <p>Esta guía explica, pantalla por pantalla, qué muestra el dashboard, cómo se calcula cada número y qué podés hacer con él. Las capturas son del dashboard real en <b>modo anónimo</b>: las empresas aparecen con su código (por ejemplo, <i>Empresa SA</i>). Los números en <span style="color:var(--mk);font-weight:800">círculos naranjas</span> de cada captura se explican en la lista que va abajo.</p>
 </header>
+
+<section id="novedades" class="keep">
+  <h2>Novedades de diciembre 2026</h2>
+  <ul>
+    <li><b>Poroto con variedades.</b> Al elegir el cultivo Poroto aparece el filtro <b>Variedad</b> (negro, mung, colorado, cranberry y blanco/alubia). El ingreso se calcula con un <b>precio de referencia por variedad</b> (ver <a href="#poroto">Poroto y variedades</a>).</li>
+    <li><b>Corte e hilerado.</b> Nuevo costo para poroto, aparte de la cosecha: se carga en Configuración y aparece en el cuadro con su tarifa y el % de superficie donde se hizo (ver <a href="#corte">Corte e hilerado</a>).</li>
+    <li><b>Cosecha por cultivo.</b> La cosecha ahora se carga por <b>empresa, campaña y cultivo</b>: si un cliente tiene tres cultivos, tiene tres valores (ver <a href="#cosecha">Cargar la cosecha</a>).</li>
+    <li><b>Insumos y otros gastos.</b> En el cuadro, «Total por rubros» se reemplazó por <b>Total insumos</b> (semillas a varios) y <b>Total otros gastos</b> (otros, gastos fijos y variables). Los gastos directos y el margen no cambian.</li>
+    <li><b>Filtros fijos al bajar.</b> Cuando bajás, aparece arriba una barra con los filtros activos para cambiarlos sin volver a subir (ver <a href="#filtros-fijos">Filtros fijos</a>).</li>
+    <li><b>Configuración con pestañas:</b> Mis preferencias · Nombres · Cosecha · Arriendo · Corte e hilerado, con «Solo mis clientes» y «Buscar» en todas (ver <a href="#config">sección 14</a>).</li>
+  </ul>
+  <p class="s">Algunas capturas de esta guía son anteriores a estos cambios; el texto ya está actualizado.</p>
+</section>
 
 <!-- 1 -->
 <section id="que-es" class="keep">
@@ -172,7 +189,7 @@ td:first-child{font-weight:700;white-space:nowrap}
   <h2><span class="n">3</span>Filtros</h2>
   <figure><img src="img/02-filtros.jpg" alt="Panel de filtros"></figure>
   <ol class="mk">
-    <li><b>Cultivo.</b> Uno por vez (Maíz, Soja, Trigo, Poroto, Tabaco, Caña de Azúcar, Garbanzo). Si un cultivo todavía no tiene datos, la página lo avisa.</li>
+    <li><b>Cultivo.</b> Uno por vez (Maíz, Soja, Trigo, Poroto, Tabaco, Caña de Azúcar, Garbanzo). Si un cultivo todavía no tiene datos, la página lo avisa. Con <b>Poroto</b> aparece además el filtro <b>Variedad</b> (ver <a href="#poroto">Poroto y variedades</a>).</li>
     <li><b>Campaña, Región, Zona, Sub-zona, Empresa y Asesor.</b> Permiten elegir <b>varios valores</b> a la vez: se abre una lista con casillas. Marcá las que quieras; «Todas» limpia ese filtro. Ver la captura de abajo.</li>
     <li><b>Establecimiento.</b> Uno por vez. La lista muestra solo los establecimientos de las empresas elegidas.</li>
     <li><b>Analizar por.</b> Define qué es cada barra de los gráficos y cada columna del cuadro: <b>Empresa</b>, <b>Sub-zona</b>, <b>Zona</b> o <b>Región</b>. Ejemplo: con «Sub-zona» ves una barra por sub-zona con el promedio ponderado de sus empresas. El dashboard <b>arranca en «Sub-zona»</b>, salvo que hayas guardado otra opción en <a href="#config">Configuración</a>.</li>
@@ -187,6 +204,26 @@ td:first-child{font-weight:700;white-space:nowrap}
   </ol>
   <figure class="narrow"><img style="width:420px" src="img/25-mi-configuracion.jpg" alt="Botón Mi configuración"><figcaption>«Mi configuración» aparece solo si guardaste una en este navegador.</figcaption></figure>
   <figure class="narrow"><img src="img/03-seleccion-multiple.jpg" alt="Lista de selección múltiple"><figcaption>Selección múltiple: marcá una o varias empresas. La lista se cierra al tocar afuera.</figcaption></figure>
+  <h3 id="filtros-fijos">Filtros fijos al bajar</h3>
+  <p>Cuando bajás y el panel de filtros sale de la pantalla, aparece arriba una <b>barra angosta</b> que queda fija mientras recorrés gráficos y cuadros:</p>
+  <ul>
+    <li><b>Cultivo:</b> se puede cambiar ahí mismo.</li>
+    <li><b>Resumen:</b> los filtros que tenés puestos (variedad, campaña, sub-zona, empresa, analizar por, margen). Los que están filtrados se ven resaltados. En el celular el resumen no se muestra para ahorrar lugar.</li>
+    <li><b>Cambiar filtros:</b> abre el panel completo de filtros flotando, sin moverte de donde estás. Cambiás lo que quieras y ves el resultado abajo al instante. Se cierra con <b>Listo</b>, con la tecla Escape o tocando afuera.</li>
+    <li><b>Limpiar:</b> lo mismo que «Limpiar filtros».</li>
+  </ul>
+  <p>Con la Configuración abierta la barra no aparece.</p>
+
+  <h3 id="poroto">Poroto y variedades</h3>
+  <p>En poroto se compara siempre <b>variedad contra variedad</b>, porque cada variedad tiene rindes, precios y costos muy distintos. Al elegir <b>Poroto</b> aparece el filtro <b>Variedad</b>: Negro, Mung, Colorado, Cranberry y Blanco (blanco y alubia son la misma variedad).</p>
+  <ul>
+    <li><b>Empresa × variedad:</b> elegí una variedad (por ejemplo, Negro) y «Analizar por: Empresa». Ves todas las empresas con poroto negro, lado a lado.</li>
+    <li><b>Zona × variedad:</b> elegí una variedad y «Analizar por: Sub-zona» o «Zona». Ves el negro de cada zona, aunque cada zona tenga otras variedades.</li>
+    <li><b>Ingreso de referencia:</b> en poroto el ingreso es <b>rinde × precio de referencia de la variedad</b>, cargado en la hoja <i>Cotizacion</i> (25-26: negro 600, mung 450, colorado 650, cranberry 730, blanco/alubia 682 u$s/tn). No es el ingreso real de cada cliente: sirve para comparar con un criterio común. Lo que se compara de verdad son los costos.</li>
+    <li><b>Simular precios:</b> el recuadro <i>Cotización u$s/tn</i> pisa el precio de todas las variedades a la vez. Para simular el precio de una sola, filtrá primero esa variedad.</li>
+    <li>En el cuadro de margen bruto aparecen las filas de <b>Corte e hilerado</b> (ver <a href="#corte">Corte e hilerado</a>).</li>
+  </ul>
+
   <h3 id="lista-empresas">Tus clientes a mano en el filtro Empresa</h3>
   <p>Si marcaste tus clientes en <a href="#mis-clientes">Mis clientes y nombres</a>, en los filtros aparece <b>Lista de empresas</b> con dos opciones: <b>Todas</b> (orden alfabético) y <b>Mis clientes arriba</b>. Con la segunda, la lista del filtro <b>Empresa</b> muestra primero tus clientes y debajo las otras empresas.</p>
   <figure class="narrow"><img style="width:560px" src="img/31-lista-empresas-boton.jpg" alt="Botón Lista de empresas"></figure>
@@ -333,13 +370,14 @@ td:first-child{font-weight:700;white-space:nowrap}
   </ol>
   <ul>
     <li><b>Producción:</b> rendimiento, cotización y hectáreas.</li>
-    <li><b>u$s/ha:</b> ingresos; labores propias y contratadas, tareas propias y contratistas y cosecha (= Total tareas); semillas, herbicidas, insecticidas, fungicidas, fertilizantes, varios, otros, gastos fijos y variables (= Total por rubros); Gastos directos = Total tareas + Total por rubros; y el Margen bruto.</li>
+    <li><b>u$s/ha:</b> ingresos; labores propias y contratadas, tareas propias y contratistas, cosecha y, en poroto, corte e hilerado (= Total tareas); semillas, herbicidas, insecticidas, fungicidas, fertilizantes y varios (= <b>Total insumos</b>); otros, gastos fijos y gastos variables (= <b>Total otros gastos</b>); Gastos directos = Total tareas + Total insumos + Total otros gastos; y el Margen bruto.</li>
+    <li><b>Solo en poroto:</b> la fila <b>Corte e hilerado</b> (promedio sobre toda la superficie, con 0 para quien cosecha directo) y debajo, en gris, la <b>tarifa de quienes lo hacen</b> y el <b>% de superficie</b> donde se hizo.</li>
     <li>Con «Con arriendo» se agregan las filas <b>Arriendo</b> y <b>Margen bruto después de arriendo</b>.</li>
     <li><b>Indicadores:</b> punto de indiferencia (kg/ha) y % de incidencia (qué parte del rinde se necesita para cubrir los gastos).</li>
     <li>En la fila del margen, las celdas en verde están sobre el promedio y en ámbar, debajo.</li>
     <li><b>Para recorrer el cuadro</b>, mantené apretado el clic izquierdo y arrastrá (en el celular, deslizá con el dedo). Los nombres de las empresas, la sub-zona y las columnas de rubros y Promedio general quedan fijos, así siempre sabés qué estás mirando.</li>
   </ul>
-  <div class="info"><b>Cosecha</b>Es el costo de cosecha que se carga por empresa y campaña en <a href="#cosecha">Administrar empresas</a>. El Excel no trae una columna Cosecha: el costo viene incluido en las labores. Por eso la cosecha <b>propia</b> se resta de Labores Propias y la <b>contratada</b>, de Labores Contratadas. Así no se cuenta dos veces: el Total tareas, los gastos directos y el margen bruto no cambian, solo se ve aparte cuánto es cosecha. Si una empresa no tiene cosecha cargada, la fila queda en 0, las labores quedan como vienen en el Excel y abajo del cuadro aparece un aviso.</div>
+  <div class="info"><b>Cosecha</b>Es el costo de cosecha que se carga por empresa, campaña y cultivo en <a href="#cosecha">Configuración &gt; Cosecha</a>. El Excel no trae una columna Cosecha: el costo viene incluido en las labores. Por eso la cosecha <b>propia</b> se resta de Labores Propias y la <b>contratada</b>, de Labores Contratadas. Así no se cuenta dos veces: el Total tareas, los gastos directos y el margen bruto no cambian, solo se ve aparte cuánto es cosecha. Si una empresa no tiene cosecha cargada, la fila queda en 0, las labores quedan como vienen en el Excel y abajo del cuadro aparece un aviso.</div>
 </section>
 
 <!-- 9 -->
@@ -436,7 +474,17 @@ td:first-child{font-weight:700;white-space:nowrap}
 <!-- 14 -->
 <section id="config">
   <h2><span class="n">14</span>Configuración y administración de empresas</h2>
-  <p>El botón <b>⚙ Configuración</b> está en el menú azul, arriba de <b>Actualizar datos</b> (en el celular, dentro del menú ☰). Abre un panel con tres partes: <b>Mis preferencias</b> y <b>Mis clientes y nombres</b>, que puede usar cualquiera sin clave y quedan guardadas solo en tu navegador, y <b>Administración de empresas: arriendos y cosecha</b>, que necesita la clave y vale para todos.</p>
+  <p>El botón <b>⚙ Configuración</b> está en el menú azul, arriba de <b>Actualizar datos</b> (en el celular, dentro del menú ☰). Está ordenado en <b>pestañas</b>:</p>
+  <table>
+    <tr><th>Pestaña</th><th>Qué tiene</th><th>Clave</th></tr>
+    <tr><td>Mis preferencias</td><td>Con qué arranca el dashboard y tu link (ver <a href="#preferencias">abajo</a>).</td><td>No: queda en tu navegador</td></tr>
+    <tr><td>Nombres</td><td>Tus clientes y con qué nombre los mostrás (ver <a href="#mis-clientes">Mis clientes y nombres</a>).</td><td>No: queda en tu navegador</td></tr>
+    <tr><td>Cosecha</td><td>Cosecha por empresa, campaña y cultivo (ver <a href="#cosecha">Cargar la cosecha</a>).</td><td>Sí: vale para todos</td></tr>
+    <tr><td>Arriendo</td><td>Arriendo manual por campaña y sub-zona (ver <a href="#admin">abajo</a>).</td><td>Sí: vale para todos</td></tr>
+    <tr><td>Corte e hilerado</td><td>Solo empresas con poroto (ver <a href="#corte">Corte e hilerado</a>).</td><td>Sí: vale para todos</td></tr>
+  </table>
+  <p>Arriba de las pestañas de empresas (Nombres, Cosecha, Arriendo y Corte) están <b>Ver: Todas las empresas / Solo mis clientes</b> y <b>Buscar</b> (por código, nombre de referencia o, con la clave, nombre real). Si marcaste tus clientes en Nombres, con un clic ves solo los tuyos en cualquier pestaña. Lo que cargues en Cosecha, Arriendo y Corte se guarda <b>junto</b>, con un solo botón <b>Guardar cambios</b>.</p>
+  <p class="s">La captura que sigue es anterior a las pestañas: los puntos 1 a 7 hoy están en la pestaña <b>Mis preferencias</b>, el 8 en <b>Nombres</b> y el 9 en Cosecha, Arriendo y Corte.</p>
   <figure><img src="img/23-configuracion.jpg" alt="Panel de configuración"></figure>
   <ol class="mk">
     <li><b>Mis preferencias.</b> Con qué arranca el dashboard: cultivo, campaña, región, zona, sub-zona, «Analizar por», margen (con o sin arriendo), <b>cotización según</b> (hoja o manual / ingreso ÷ rinde) y <b>Lista de empresas en filtros</b> (todas en orden alfabético / mis clientes arriba). Región, zona y sub-zona van encadenadas: si elegís una región, la lista de zonas muestra solo las de esa región, y lo mismo pasa con las sub-zonas.</li>
@@ -487,8 +535,8 @@ td:first-child{font-weight:700;white-space:nowrap}
     <li>Como queda en el navegador, en otra compu o en el celular hay que cargarlo de nuevo. Tampoco se guarda en una ventana de incógnito.</li>
   </ul>
 
-  <h3 id="admin">Administración de empresas: arriendos y cosecha (solo con clave)</h3>
-  <div class="info"><b>Los nombres ya no van acá</b>El nombre de referencia y «Mostrar al público» pasaron a <a href="#mis-clientes">Mis clientes y nombres</a>, para que cada asesor configure los suyos. Esta tabla queda para lo que vale para todos: arriendos y cosecha.</div>
+  <h3 id="admin">Cosecha, arriendo y corte e hilerado (solo con clave)</h3>
+  <div class="info"><b>Lo que vale para todos</b>Las pestañas <b>Cosecha</b>, <b>Arriendo</b> y <b>Corte e hilerado</b> muestran la misma tabla de empresas, cada una con su columna. Los nombres de referencia van en la pestaña <a href="#mis-clientes">Nombres</a>, que es personal de cada asesor.</div>
   <p>Con la clave, al desactivar el modo anónimo (o con <b>Ingresar clave</b> en Configuración) se habilita la tabla de empresas, también desde el botón <b>Administrar empresas</b> de los filtros. Arriba de la tabla hay un filtro de <b>región, zona y sub-zona</b> que arranca con tus preferencias, para ver solo los clientes de tu zona. Podés elegir todas, una o varias.</p>
   <div class="tip"><b>El filtro solo ordena</b>No le saca permisos a nadie: con la clave se pueden ver y editar todas las empresas. Si editás una empresa y después queda oculta por el filtro, el cambio no se pierde y se guarda junto con los demás.</div>
   <p>Una fila por empresa:</p>
@@ -496,10 +544,12 @@ td:first-child{font-weight:700;white-space:nowrap}
     <tr><th>Columna</th><th>Para qué sirve</th></tr>
     <tr><td>Código</td><td>El de la columna <i>Abreviatura</i> del Excel. Se cambia en el Excel.</td></tr>
     <tr><td>Arriendo manual</td><td>Por campaña y sub-zona, en u$s/ha. Vacío = usar la hoja <i>Arriendo</i>; 0 = sin arriendo; un número = ese valor. Se marca con * en el cuadro y el PDF.</td></tr>
-    <tr><td>Cosecha</td><td>Por campaña, dos montos en u$s/ha: <b>Propia</b> y <b>Contratada</b> (ver abajo).</td></tr>
+    <tr><td>Cosecha</td><td>Por campaña y <b>cultivo</b>, dos montos en u$s/ha: <b>Propia</b> y <b>Contratada</b> (ver abajo).</td></tr>
+    <tr><td>Corte e hilerado</td><td>Solo empresas con poroto. Por campaña: <b>Propio</b> y <b>Contratado</b> (ver <a href="#corte">más abajo</a>).</td></tr>
   </table>
   <h3 id="cosecha">Cargar la cosecha</h3>
-  <p>El costo de cosecha <b>no sale del Excel</b>: viene metido dentro de las labores. Se carga acá, por <b>empresa y campaña</b>, y vale para todos los cultivos de esa campaña.</p>
+  <p>El costo de cosecha <b>no sale del Excel</b>: viene metido dentro de las labores. Se carga en la pestaña <b>Cosecha</b>, por <b>empresa, campaña y cultivo</b>: cada empresa tiene una fila por cada cultivo que tiene en la campaña.</p>
+  <div class="info"><b>Las cosechas que ya estaban cargadas</b>Antes de diciembre la cosecha se cargaba sin cultivo. Esos valores se cargaron para maíz y soja (según el archivo de cada cliente) y siguen valiendo como <b>cosecha general</b> de la empresa: en los cultivos sin valor propio se ven en gris («general 75») y se aplican solos. Si escribís un valor en un cultivo, ese manda. <b>Al poroto nunca se le aplica la cosecha general</b>: tiene que cargarse la de poroto.</div>
   <ol class="steps">
     <li>En la columna <b>Cosecha u$s/ha por campaña</b>, buscá la campaña.</li>
     <li>Escribí el monto en <b>Propia</b> (cosecha con máquina propia), en <b>Contratada</b> (cosecha con contratista) o en las dos, si la empresa usó las dos. El campo que no corresponda dejalo vacío.</li>
@@ -509,10 +559,20 @@ td:first-child{font-weight:700;white-space:nowrap}
   <ul>
     <li><b>Propia</b> se resta de <b>Labores Propias</b> y <b>Contratada</b>, de <b>Labores Contratadas</b>. La fila <b>Cosecha</b> del cuadro muestra la suma.</li>
     <li>El margen bruto <b>no cambia</b>: la cosecha solo pasa de la fila de labores a la fila Cosecha.</li>
-    <li>Un monto no puede ser mayor que la labor de la que se resta, porque la labor quedaría en negativo. En ese caso el campo se marca en rojo y no se puede guardar. Si la empresa tiene varios cultivos en la campaña, se toma la labor más baja entre ellos.</li>
-    <li>Ambos campos vacíos = sin cosecha cargada: la fila Cosecha queda en 0 y las labores no se tocan. Para sacar una cosecha, borrá los dos montos y guardá.</li>
+    <li>Un monto no puede ser mayor que la labor de ese cultivo de la que se resta, porque la labor quedaría en negativo. En ese caso el campo se marca en rojo y no se puede guardar.</li>
+    <li>Si la cosecha general de una empresa no entra en las labores de un cultivo, no se aplica a ese cultivo y la línea lo avisa en color: cargá la cosecha propia de ese cultivo.</li>
+    <li>Ambos campos vacíos = usa la cosecha general si hay (salvo en poroto); si no, la fila Cosecha queda en 0 y las labores no se tocan. Para que un cultivo quede en 0 aunque haya general, escribí 0.</li>
   </ul>
   <div class="tip"><b>Ejemplo</b>Una empresa con Labores Propias 65 y Contratadas 56 cosechó una parte con su máquina y otra con un contratista. Cargás Propia 35 y Contratada 40. En el cuadro, Labores Propias pasa a 30, Labores Contratadas a 16 y Cosecha a 75. El margen bruto queda igual.</div>
+  <h3 id="corte">Corte e hilerado</h3>
+  <p>Es el arrancado o corte y armado de hileras antes de la trilla, que se hace en algunos porotos (sobre todo los de grano grande). Como la cosecha, en el Excel viene metido dentro de las labores, así que se carga en la pestaña <b>Corte e hilerado</b>, que muestra <b>solo las empresas con poroto</b>.</p>
+  <ul>
+    <li>Por empresa y campaña: <b>Propio</b> (se resta de Labores Propias) y <b>Contratado</b> (se resta de Labores Contratadas), igual que la cosecha. Vacío = cosecha directa (corte 0).</li>
+    <li>Cosecha + corte no pueden superar la labor de poroto de la que se restan: si pasa, se marca en rojo y no deja guardar.</li>
+    <li>El margen bruto no cambia: solo se ve aparte cuánto es corte e hilerado.</li>
+    <li>Se carga por empresa: si una empresa hace corte solo en una variedad, el valor se aplica a todo su poroto. El total de costos no cambia, pero la fila Corte de las otras variedades queda más alta.</li>
+    <li>En el cuadro, la fila <b>Corte e hilerado</b> promedia sobre toda la superficie (con 0 para quien no lo hace). Debajo, la <b>tarifa de quienes lo hacen</b> y el <b>% de superficie</b>.</li>
+  </ul>
   <p>Al tocar <b>Guardar cambios</b> (te pide tu nombre), los cambios quedan en la hoja de configuración de Drive y <b>los ve todo el que abra el link</b>. Cada cambio queda registrado en un historial con fecha, autor, valor anterior y nuevo.</p>
 </section>
 
@@ -532,9 +592,10 @@ td:first-child{font-weight:700;white-space:nowrap}
     <tr><td>Rendimiento</td><td>kg/ha promedio de los lotes, ponderado por superficie. Un lote sin rinde cargado cuenta como 0.</td></tr>
     <tr><td>Cotización</td><td>Precio en u$s/tn. Con «Hoja o manual»: el de la hoja <i>Cotizacion</i> por cultivo y campaña (promedio CAC-BCR) o el que escribas a mano. Con «Ingreso / rinde»: Σ(ingreso × ha) ÷ Σ(rinde × ha) × 1.000 de los lotes de esa empresa, sub-zona, zona o región.</td></tr>
     <tr><td>Ingreso</td><td>u$s/ha. Con «Hoja o manual»: rendimiento × cotización ÷ 1.000. Con «Ingreso / rinde»: la columna <i>Ingreso</i> de la base; si es 0, rendimiento × cotización de la hoja ÷ 1.000.</td></tr>
-    <tr><td>Total tareas</td><td>Labores propias + labores contratadas + tareas propias + tareas contratistas + cosecha.</td></tr>
-    <tr><td>Total por rubros</td><td>Semillas + herbicidas + insecticidas + fungicidas + fertilizantes + varios + otros + gastos fijos + gastos variables.</td></tr>
-    <tr><td>Gastos directos</td><td>Total tareas + total por rubros. <b>No</b> incluye el arriendo.</td></tr>
+    <tr><td>Total tareas</td><td>Labores propias + labores contratadas + tareas propias + tareas contratistas + cosecha (+ corte e hilerado en poroto).</td></tr>
+    <tr><td>Total insumos</td><td>Semillas + herbicidas + insecticidas + fungicidas + fertilizantes + varios.</td></tr>
+    <tr><td>Total otros gastos</td><td>Otros + gastos fijos + gastos variables.</td></tr>
+    <tr><td>Gastos directos</td><td>Total tareas + total insumos + total otros gastos. <b>No</b> incluye el arriendo.</td></tr>
     <tr><td>Margen bruto (MB)</td><td>Ingreso − gastos directos (u$s/ha).</td></tr>
     <tr><td>Arriendo</td><td>u$s/ha por empresa, sub-zona y campaña (panel de administración o hoja <i>Arriendo</i>).</td></tr>
     <tr><td>Margen después de arriendo</td><td>Margen bruto − arriendo.</td></tr>
@@ -544,7 +605,10 @@ td:first-child{font-weight:700;white-space:nowrap}
     <tr><td>% Incidencia</td><td>Punto de indiferencia ÷ rendimiento. Qué parte de la cosecha se va en pagar los gastos.</td></tr>
     <tr><td>Margen de seguridad</td><td>(Rinde − punto de indiferencia) ÷ rinde. Cuánto podría caer el rinde antes de dar pérdida.</td></tr>
     <tr><td>Precio de indiferencia</td><td>La cotización a la que el margen sería 0 con el rinde actual.</td></tr>
-    <tr><td>Cosecha</td><td>Cosecha propia + cosecha contratada, cargadas en el panel por empresa y campaña. La propia se resta de Labores Propias y la contratada, de Labores Contratadas, para no contarla dos veces.</td></tr>
+    <tr><td>Cosecha</td><td>Cosecha propia + cosecha contratada, cargadas en Configuración &gt; Cosecha por empresa, campaña y cultivo. La propia se resta de Labores Propias y la contratada, de Labores Contratadas, para no contarla dos veces.</td></tr>
+    <tr><td>Corte e hilerado</td><td>Solo poroto. Propio + contratado, cargados por empresa y campaña en Configuración &gt; Corte e hilerado; se restan de las labores igual que la cosecha.</td></tr>
+    <tr><td>Variedad</td><td>Columna nueva de la planilla (desplegable). En poroto: Negro, Mung, Colorado, Cranberry, Blanco / Alubia.</td></tr>
+    <tr><td>Precio de referencia</td><td>En poroto, el precio de cada variedad de la hoja <i>Cotizacion</i>. Ingreso = rinde × precio ÷ 1.000.</td></tr>
   </table>
 </section>
 
@@ -572,6 +636,10 @@ td:first-child{font-weight:700;white-space:nowrap}
 <!-- 18 -->
 <section id="faq">
   <h2><span class="n">18</span>Preguntas frecuentes</h2>
+  <h3>No veo el filtro Variedad.</h3>
+  <p>Aparece solo con el cultivo <b>Poroto</b>. Si un lote de poroto no tiene la columna <i>Variedad</i> cargada, no aparece al filtrar por variedad y «Calidad de datos» lo avisa.</p>
+  <h3>En poroto, la cosecha de un cliente está en 0 aunque le cargué la de soja.</h3>
+  <p>Es a propósito: la cosecha general (la que estaba cargada sin cultivo) vale para maíz y soja, nunca para poroto. Cargá la de poroto en Configuración &gt; Cosecha, en la fila Poroto de esa empresa.</p>
   <h3>¿Por qué los números no coinciden con mi planilla?</h3>
   <p>Revisá que estén los mismos filtros (cultivo, campaña, empresas), la misma cotización (y si sale de la hoja o del ingreso) y si estás «Con» o «Sin arriendo». Los promedios son siempre ponderados por hectárea, y la cosecha es la que se cargó en el panel (se resta de las labores, así que esas dos filas pueden no coincidir con el Excel).</p>
   <h3>¿Por qué la cotización es distinta en cada empresa?</h3>
